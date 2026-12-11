@@ -1,0 +1,2 @@
+const request=require('supertest');const app=require('../src/app');
+describe('Lumio API',()=>{test('health check works',async()=>{const r=await request(app).get('/api/health');expect(r.status).toBe(200);expect(r.body.status).toBe('ok');});test('private notes require a token',async()=>{const r=await request(app).get('/api/notes');expect(r.status).toBe(401);});test('invalid registration is rejected',async()=>{const r=await request(app).post('/api/auth/register').send({email:'bad'});expect(r.status).toBe(400);});});

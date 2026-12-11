@@ -1,0 +1,1 @@
+require('dotenv').config();const mongoose=require('mongoose'),app=require('./app');const port=process.env.PORT||5000;mongoose.connect(process.env.MONGODB_URI).then(()=>app.listen(port,()=>console.log('Lumio API on '+port))).catch(e=>{console.error('MongoDB connection failed:',e.message);process.exit(1);});
